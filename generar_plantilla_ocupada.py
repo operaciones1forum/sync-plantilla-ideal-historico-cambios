@@ -292,18 +292,18 @@ def initialize_oracle_client(client_dir: str | None) -> None:
     if not client_path.is_dir():
         raise FileNotFoundError(
             f"ORACLE_CLIENT_LIB_DIR no existe o no es una carpeta: "
-            f"{client_path.resolve()}. Configúralo con la ruta de la carpeta "
-            "de Oracle Instant Client que contiene oci.dll."
+            f"{client_path.resolve()}."
         )
-    if not (client_path / "oci.dll").is_file():
+
+    lib_file = client_path / "libclntsh.so"
+    if not lib_file.is_file():
         raise FileNotFoundError(
-            f"No se encontró oci.dll en ORACLE_CLIENT_LIB_DIR: "
+            f"No se encontró libclntsh.so en ORACLE_CLIENT_LIB_DIR: "
             f"{client_path.resolve()}. Usa la carpeta exacta donde está "
             "Oracle Instant Client."
         )
 
     oracledb.init_oracle_client(lib_dir=str(client_path.resolve()))
-
 
 def get_postgres_configuration() -> tuple[str, int, str, str, str, str]:
     required = (
